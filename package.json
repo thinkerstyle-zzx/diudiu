@@ -1,0 +1,8 @@
+{
+  "name": "diudiu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "NODE_ENV=production node server.js"
+  }
+}

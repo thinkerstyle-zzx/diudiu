@@ -1,0 +1,23 @@
+# ============================================================
+#  丢丢 - Render Blueprint（极简版，只需填 1 个变量）
+# ============================================================
+services:
+  - type: web
+    name: diudiu
+    runtime: docker
+    plan: free
+    dockerContext: ./
+    dockerfilePath: Dockerfile
+    healthCheckPath: /api/v1/health
+    envVars:
+      # 运行端口（与 Dockerfile EXPOSE 一致）
+      - key: PORT
+        value: 5000
+      # LLM 凭证（必填）：在扣子/豆包开放平台申请，形如 pat_xxxxxxxx
+      - key: LLM_API_KEY
+        sync: false
+      # 以下两个一般不填；如需自定义网关才设置
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL_BASE_URL
+        sync: false
